@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Arial, Helvetica, sans-serif">
+  <title>Policy gate before deployment, sweeper after deployment</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa1ad"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6cc0a5"/>
+    </marker>
+  </defs>
+  <rect width="640" height="300" rx="8" fill="#16191c"/>
+
+  <!-- Terraform plan -->
+  <rect x="24" y="56" width="140" height="64" rx="6" fill="#1f2328" stroke="#3a3f46"/>
+  <text x="94" y="84" text-anchor="middle" fill="#e8e6e0" font-size="14" font-weight="700">Terraform plan</text>
+  <text x="94" y="104" text-anchor="middle" fill="#9aa1ad" font-size="11">JSON output</text>
+
+  <!-- OPA gate -->
+  <rect x="224" y="56" width="150" height="64" rx="6" fill="#1d332d" stroke="#6cc0a5"/>
+  <text x="299" y="84" text-anchor="middle" fill="#e8e6e0" font-size="14" font-weight="700">OPA policy gate</text>
+  <text x="299" y="104" text-anchor="middle" fill="#9aa1ad" font-size="11">Rego rules</text>
+
+  <!-- AWS environment -->
+  <rect x="434" y="40" width="182" height="150" rx="6" fill="#1f2328" stroke="#3a3f46"/>
+  <text x="525" y="68" text-anchor="middle" fill="#e8e6e0" font-size="14" font-weight="700">AWS environment</text>
+  <text x="452" y="98" fill="#9aa1ad" font-size="11">Required tags</text>
+  <text x="452" y="120" fill="#e8e6e0" font-size="12">Owner</text>
+  <text x="452" y="140" fill="#e8e6e0" font-size="12">ExpirationTimestamp</text>
+  <text x="452" y="160" fill="#e8e6e0" font-size="12">CostCenter</text>
+
+  <!-- arrows: plan -> gate -> env -->
+  <line x1="164" y1="88" x2="220" y2="88" stroke="#9aa1ad" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="374" y1="88" x2="430" y2="88" stroke="#6cc0a5" stroke-width="1.5" marker-end="url(#g)"/>
+  <text x="402" y="80" text-anchor="middle" fill="#6cc0a5" font-size="11">allow</text>
+
+  <!-- blocked path -->
+  <line x1="299" y1="120" x2="299" y2="158" stroke="#9aa1ad" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="299" y="176" text-anchor="middle" fill="#d9907a" font-size="12" font-weight="700">Blocked</text>
+  <text x="299" y="192" text-anchor="middle" fill="#9aa1ad" font-size="11">non-compliant plan</text>
+
+  <!-- sweeper -->
+  <rect x="434" y="228" width="182" height="52" rx="6" fill="#1f2328" stroke="#3a3f46"/>
+  <text x="525" y="250" text-anchor="middle" fill="#e8e6e0" font-size="13" font-weight="700">Scheduled sweeper</text>
+  <text x="525" y="268" text-anchor="middle" fill="#9aa1ad" font-size="11">CloudWatch + tag expiry</text>
+  <line x1="525" y1="226" x2="525" y2="194" stroke="#9aa1ad" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="515" y="214" text-anchor="end" fill="#9aa1ad" font-size="11">tears down expired resources</text>
+
+  <!-- phase labels -->
+  <text x="24" y="30" fill="#6cc0a5" font-size="11" font-weight="700" letter-spacing="1">BEFORE DEPLOYMENT</text>
+  <text x="24" y="258" fill="#6cc0a5" font-size="11" font-weight="700" letter-spacing="1">AFTER DEPLOYMENT</text>
+</svg>

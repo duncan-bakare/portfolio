@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CA2 Deliverables | Duncan Bakare</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .doc { max-width: 960px; padding-top: 3.5rem; padding-bottom: 4rem; }
+    .doc h2 { font-size: 1.35rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+    .doc table { --bs-table-bg: transparent; }
+    .doc th { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--meta); }
+    .doc td:first-child { font-weight: 700; white-space: nowrap; }
+    .url-box { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; font-size: 1.125rem; word-break: break-all; }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="container doc">
+    <p class="eyebrow">CA2 · Interactive portfolio website</p>
+    <h1>Deliverables</h1>
+    <p class="text-meta">Duncan Bakare · BSc (Hons) Computing with Cloud Computing · TU Dublin</p>
+
+    <h2>1. Hosted website</h2>
+    <p>The site is hosted on GitHub Pages and deployed by a GitHub Actions workflow on every push to <code>main</code>.</p>
+    <!-- TODO: replace with your live URL once GitHub Pages is switched on -->
+    <p class="url-box"><a href="https://duncan-bakare.github.io/portfolio/">https://duncan-bakare.github.io/portfolio/</a></p>
+    <p class="small text-meta">Source code: <a href="https://github.com/duncan-bakare/portfolio">github.com/duncan-bakare/portfolio</a></p>
+
+    <h2>2. Bootstrap components used</h2>
+    <p>Bootstrap 5.3.3 is loaded from the jsDelivr CDN. No template was used. Bootstrap's look is customised through its CSS variables in <code>css/styles.css</code>.</p>
+    <div class="table-responsive">
+      <table class="table align-top">
+        <thead><tr><th>Component</th><th>Where it's used</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Grid system</td><td>Every section (container, row, col)</td><td>Section titles sit in a narrow left column on desktop and stack above the content on mobile and tablet.</td></tr>
+          <tr><td>Navbar</td><td>Fixed top navigation</td><td>Keeps every section one click away on a long single page.</td></tr>
+          <tr><td>Offcanvas</td><td>Mobile menu</td><td>A full-height slide-in menu with large tap targets on small screens.</td></tr>
+          <tr><td>Scrollspy</td><td>Navbar links</td><td>Highlights the section currently on screen, so visitors know where they are.</td></tr>
+          <tr><td>Modal</td><td>Contact details modal; project detail modal</td><td>The contact modal meets the brief. The project modal keeps cards short and puts the detail one click away.</td></tr>
+          <tr><td>Navs and tabs (underline)</td><td>Education, Year 1 to Year 4</td><td>Shows one year of modules at a time instead of one long list, opening on the current year.</td></tr>
+          <tr><td>Accordion</td><td>Achievements</td><td>Scannable headlines, with detail for readers who want it.</td></tr>
+          <tr><td>List group</td><td>Certifications</td><td>A clean list with a status badge aligned on each row.</td></tr>
+          <tr><td>Badges</td><td>Certification status, project tech stacks</td><td>Short labels that are quick to scan.</td></tr>
+          <tr><td>Button group</td><td>Project filters</td><td>Groups the filter options as one control.</td></tr>
+          <tr><td>Buttons</td><td>Throughout, with custom accent and outline variants</td><td>Consistent primary and secondary actions.</td></tr>
+          <tr><td>Forms and validation</td><td>Contact form, project search, repository sort</td><td>Bootstrap's validation styles give clear inline error messages.</td></tr>
+          <tr><td>Placeholders</td><td>GitHub section while loading</td><td>Skeleton cards show content is on its way and stop the layout jumping.</td></tr>
+          <tr><td>Toasts</td><td>Copy email and form submit confirmations</td><td>Non-blocking feedback that disappears by itself.</td></tr>
+          <tr><td>Tooltips</td><td>Theme toggle</td><td>Labels an icon-only button.</td></tr>
+          <tr><td>Color modes (<code>data-bs-theme</code>)</td><td>Light and dark theme; the Projects section</td><td>Bootstrap 5.3's built-in colour modes, extended with my own palette. Setting <code>data-bs-theme="dark"</code> on the Projects section alone gives the page a high-contrast centrepiece without extra CSS for each component.</td></tr>
+          <tr><td>Utilities</td><td>Spacing, flex, display, visually-hidden</td><td>Layout tweaks without extra CSS, plus screen-reader-only labels.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Custom JavaScript and dynamic features</h2>
+    <p>All custom JavaScript is in <code>js/main.js</code>. Site content (projects, modules, contact details) is kept separately in <code>js/data.js</code>.</p>
+    <div class="table-responsive">
+      <table class="table align-top">
+        <thead><tr><th>Feature</th><th>What it does</th><th>Techniques</th></tr></thead>
+        <tbody>
+          <tr><td>Live GitHub repositories (dynamic content)</td><td>Fetches my public repositories from the GitHub REST API and shows the six most relevant, with language, stars and last update. Visitors can re-sort by date, stars or name. Shows skeleton cards while loading and a retry option if the request fails.</td><td><code>fetch</code>, <code>async/await</code>, error handling, <code>sessionStorage</code> caching for 30 minutes to respect GitHub's rate limit</td></tr>
+          <tr><td>Project explorer (dynamic content)</td><td>Project cards are generated from a data file. Visitors can filter by area (Cloud, AI and ML, Data, Web, Team) and search by keyword or technology. Selecting a card fills a Bootstrap modal with that project's full write-up.</td><td>Rendering from data, array filtering, debounced search input, event delegation, HTML escaping to prevent injected markup</td></tr>
+          <tr><td>Skill to project links</td><td>Each skill that appears in a project shows a count. Selecting it scrolls to Projects and filters them to the ones using that skill, with a removable "Using …" chip. The counts are calculated from the project data, so they stay correct when projects are added.</td><td>Array filtering and counting, DOM replacement, smooth scrolling that respects reduced-motion settings, Scrollspy API (<code>refresh</code>)</td></tr>
+          <tr><td>Featured project and chart</td><td>The flagship project is shown as a wide featured card with a small bar chart of measured response times (first request vs cached), drawn with plain HTML and CSS from the data file. It has an accessible text label for screen readers.</td><td>Data-driven chart rendering, <code>role="img"</code> with <code>aria-label</code></td></tr>
+          <tr><td>Education tabs</td><td>Builds the year tabs and module lists from the data file, opening on the current year.</td><td>DOM generation, Bootstrap Tab API</td></tr>
+          <tr><td>Light and dark theme</td><td>Toggles between themes. Remembers the choice and follows the visitor's system setting on a first visit, without a flash of the wrong theme.</td><td><code>localStorage</code>, <code>prefers-color-scheme</code>, inline head script</td></tr>
+          <tr><td>Contact form</td><td>Validates name, email, topic and message length with a live character counter, then opens the visitor's email app with the message filled in.</td><td>Constraint Validation API, <code>mailto:</code> with encoded subject and body</td></tr>
+          <tr><td>Copy email</td><td>Copies my email address and confirms with a toast.</td><td>Clipboard API</td></tr>
+          <tr><td>Scroll reveal</td><td>Sections fade in as they come into view. Turned off for visitors who prefer reduced motion.</td><td><code>IntersectionObserver</code>, <code>prefers-reduced-motion</code></td></tr>
+          <tr><td>Navbar behaviour</td><td>Adds a divider line once the page scrolls, and closes the mobile menu after a link is tapped.</td><td>Passive scroll listener, Bootstrap Offcanvas API</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Design and UX decisions</h2>
+    <ul>
+      <li><strong>Typography:</strong> Arial throughout for legibility and fast loading, with size and weight carrying the hierarchy instead of decorative fonts.</li>
+      <li><strong>Layout:</strong> a two-column pattern with section titles on the left on large screens, so a recruiter can scan the page quickly. It collapses to one column on phones.</li>
+      <li><strong>Visual hierarchy:</strong> Projects is the one dark section on the page, so it stands out as the centrepiece. The flagship project is featured at full width, and projects with images get wide cards so the grid never has uneven gaps.</li>
+      <li><strong>Colour:</strong> one restrained green accent on a warm neutral background. Text contrast meets WCAG AA in both themes.</li>
+      <li><strong>Order of content:</strong> follows the brief, with a hero first and interests last. Projects and contact are reachable from the hero.</li>
+      <li><strong>Accessibility:</strong> skip link, semantic landmarks, labelled form fields, keyboard-friendly cards and visible focus styles.</li>
+      <li><strong>Responsive:</strong> tested at phone (390px), tablet (768px) and desktop (1440px) widths.</li>
+    </ul>
+
+    <p class="mt-5"><a href="index.html">Back to the portfolio</a></p>
+  </main>
+</body>
+</html>

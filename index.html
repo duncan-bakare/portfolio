@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duncan Bakare | Cloud and Software Engineering</title>
+  <meta name="description" content="Portfolio of Duncan Bakare, final-year Computer Science (Cloud Computing) student at TU Dublin.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Set the colour theme before the page paints, to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-bs-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) { /* storage unavailable: keep light theme */ }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#siteNav" data-bs-root-margin="0px 0px -60%" tabindex="0">
+
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= Navigation ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#top">Duncan Bakare</a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <button class="btn btn-icon" type="button" id="themeToggle"
+                data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Switch theme"
+                aria-label="Switch to dark theme">
+          <i class="bi bi-moon" aria-hidden="true"></i>
+        </button>
+        <button class="btn btn-accent btn-sm d-none d-sm-inline-block" type="button"
+                data-bs-toggle="modal" data-bs-target="#contactModal">Get in touch</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navOffcanvas"
+                aria-controls="navOffcanvas" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="navOffcanvas" aria-labelledby="navOffcanvasLabel">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h5" id="navOffcanvasLabel">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-lg-auto me-lg-3" id="siteNav">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#github">GitHub</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+          </ul>
+          <button class="btn btn-accent w-100 mt-4 d-lg-none" type="button"
+                  data-bs-toggle="modal" data-bs-target="#contactModal" data-bs-dismiss="offcanvas">Get in touch</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= Hero ================= -->
+    <header class="hero" id="top">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <p class="eyebrow">Computer Science (Cloud Computing) &middot; TU Dublin</p>
+            <h1 class="hero-title">Duncan Bakare</h1>
+            <p class="hero-lead">
+              Final-year student in Dublin, building and deploying cloud and AI applications.
+              I'm looking for a graduate role in software or cloud engineering from summer 2027.
+            </p>
+            <p class="hero-now"><span>Currently</span> Final year project on cloud cost controls, and the AWS Academy Cloud Operations course.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-accent btn-lg" href="#projects">See my projects</a>
+              <button class="btn btn-outline-ink btn-lg" type="button"
+                      data-bs-toggle="modal" data-bs-target="#contactModal">Contact details</button>
+            </div>
+            <dl class="hero-facts">
+              <div><dt>Graduating</dt><dd>May 2027</dd></div>
+              <div><dt>Placement</dt><dd>TU Dublin, AI &amp; Cloud</dd></div>
+              <div><dt>Based in</dt><dd>Dublin</dd></div>
+            </dl>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2">
+            <figure class="hero-photo">
+              <img src="assets/img/profile.jpg" alt="Portrait of Duncan Bakare" width="800" height="800">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= About ================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title" id="about-title">About</h2></div>
+          <div class="col-lg-8 reveal">
+            <p class="lead-text">
+              I'm in the final year of a Computer Science degree at TU Dublin, specialising in cloud computing.
+              Most of what I build sits where applications meet infrastructure: how something gets deployed,
+              what it costs to run, and what happens when it breaks.
+            </p>
+            <p>
+              My biggest personal project, NewsLens, took an idea from a blank page to a live product with a
+              Python API, a Next.js frontend and a database cache. My final year project looks at the other
+              side of the cloud, controlling cost and clutter in short-lived environments with policy-as-code.
+            </p>
+            <p>
+              Outside of code, I work part-time at Domino's and served as class representative on the TU Dublin
+              student council. Both taught me to stay calm under pressure and to explain things clearly to
+              people who don't share my background.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Education ================= -->
+    <section class="section section-alt" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title" id="education-title">Education</h2></div>
+          <div class="col-lg-9 reveal">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-1">
+              <h3 class="h4 mb-0">BSc (Hons) Computing with Cloud Computing</h3>
+              <span class="text-meta">2023 – 2027</span>
+            </div>
+            <p class="text-meta mb-4">Technological University Dublin</p>
+
+            <ul class="nav nav-underline mb-3" id="yearTabs" role="tablist"></ul>
+            <div class="tab-content" id="yearTabContent"></div>
+
+            <h3 class="h6 text-uppercase subhead mt-5">Certifications</h3>
+            <ul class="list-group list-group-flush cert-list">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                AWS Academy Cloud Architecting <span class="badge badge-soft">Completed</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                AWS Academy Generative AI Foundations <span class="badge badge-soft">Completed</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                AWS Academy Cloud Operations <span class="badge badge-outline">In progress</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Experience ================= -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title" id="experience-title">Experience</h2></div>
+          <div class="col-lg-9">
+            <ol class="timeline">
+              <li class="timeline-item reveal">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                  <h3 class="h5 mb-0">AI &amp; Cloud Software Engineering Intern</h3>
+                  <span class="text-meta">Jan – May 2026</span>
+                </div>
+                <p class="text-meta mb-2">Technological University Dublin &middot; Work placement</p>
+                <ul class="tight-list">
+                  <li>Supported lecturers with AI and cloud teaching, including first-year lectures.</li>
+                  <li>Worked with Python for AI/ML tasks, REST APIs, AWS, Azure and GCP, and private cloud virtualisation.</li>
+                  <li>Represented my team in the Applegreen business challenge, leading tool selection and presenting our proposal. We placed 5th.</li>
+                  <li>Supervised by Dr Keith Quille, who gave positive feedback on my work.</li>
+                </ul>
+              </li>
+              <li class="timeline-item reveal">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                  <h3 class="h5 mb-0">Team Member</h3>
+                  <span class="text-meta">Part-time, alongside study</span>
+                </div>
+                <p class="text-meta mb-2">Domino's Pizza, Dublin</p>
+                <ul class="tight-list">
+                  <li>Work busy evening shifts in a fast-paced team, with orders under strict time targets.</li>
+                  <li>Handle customer queries and complaints directly, face to face and on the phone.</li>
+                </ul>
+              </li>
+              <li class="timeline-item reveal">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                  <h3 class="h5 mb-0">Class Representative</h3>
+                  <span class="text-meta">2025 – 2026</span>
+                </div>
+                <p class="text-meta mb-2">TU Dublin Students' Union &middot; Student council</p>
+                <ul class="tight-list">
+                  <li>Elected by my class to represent them on the student council.</li>
+                  <li>Collected feedback from classmates and raised it with lecturers and the council.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Projects ================= -->
+    <section class="section section-dark" id="projects" data-bs-theme="dark" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <h2 class="section-title" id="projects-title">Projects</h2>
+            <p class="text-meta small">College and personal work. Select a project for the full write-up, or pick a skill further down to see where I've used it.</p>
+          </div>
+          <div class="col-lg-9">
+            <div class="project-toolbar">
+              <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by area" id="projectFilters">
+                <button type="button" class="btn btn-filter active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="btn btn-filter" data-filter="cloud" aria-pressed="false">Cloud</button>
+                <button type="button" class="btn btn-filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+                <button type="button" class="btn btn-filter" data-filter="data" aria-pressed="false">Data</button>
+                <button type="button" class="btn btn-filter" data-filter="web" aria-pressed="false">Web</button>
+                <button type="button" class="btn btn-filter" data-filter="team" aria-pressed="false">Team</button>
+              </div>
+              <div class="search-wrap">
+                <label for="projectSearch" class="visually-hidden">Search projects</label>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" class="form-control" id="projectSearch" placeholder="Search, e.g. AWS or Python">
+              </div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mb-3">
+              <p class="text-meta small mb-0" id="projectCount" aria-live="polite"></p>
+              <button type="button" class="skill-chip d-none" id="skillChip" aria-label="Clear skill filter"></button>
+            </div>
+            <div class="row g-3" id="projectGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <h2 class="section-title" id="skills-title">Skills &amp; achievements</h2>
+            <p class="text-meta small">Skills with a number are used in that many projects. Select one to see them.</p>
+          </div>
+          <div class="col-lg-9 reveal">
+            <div class="row g-4">
+              <div class="col-sm-6">
+                <h3 class="h6 text-uppercase subhead">Cloud &amp; infrastructure</h3>
+                <ul class="skill-list">
+                  <li data-match="AWS">AWS (Lambda, S3, IAM, CloudWatch)</li><li>Azure</li><li>Google Cloud</li>
+                  <li data-match="Terraform|OpenTofu">Terraform / OpenTofu</li><li data-match="OPA">OPA / Rego</li><li>Virtualisation &amp; hypervisors</li>
+                  <li data-match="Vercel">Vercel</li><li data-match="Railway">Railway</li>
+                </ul>
+              </div>
+              <div class="col-sm-6">
+                <h3 class="h6 text-uppercase subhead">Languages &amp; frameworks</h3>
+                <ul class="skill-list">
+                  <li data-match="Python">Python</li><li data-match="TypeScript">TypeScript</li><li>JavaScript</li><li>SQL</li>
+                  <li data-match="FastAPI">FastAPI</li><li data-match="Next.js">Next.js / React</li><li>Bootstrap</li><li data-match="Tailwind">Tailwind CSS</li>
+                </ul>
+              </div>
+              <div class="col-sm-6">
+                <h3 class="h6 text-uppercase subhead">AI &amp; data</h3>
+                <ul class="skill-list">
+                  <li data-match="TensorFlow|Keras">TensorFlow / Keras</li><li data-match="neural network|CNN">Neural networks &amp; CNNs</li><li data-match="Claude">Claude API</li>
+                  <li data-match="prompt">Prompt engineering</li><li data-match="Tableau">Tableau</li><li data-match="Supabase|PostgreSQL">Supabase / PostgreSQL</li>
+                </ul>
+              </div>
+              <div class="col-sm-6">
+                <h3 class="h6 text-uppercase subhead">Ways of working</h3>
+                <ul class="skill-list">
+                  <li data-match="Git">Git &amp; GitHub</li><li>REST APIs</li><li data-match="Jupyter">Jupyter</li>
+                  <li data-match="present">Presenting to clients</li><li data-match="progress report">Weekly progress reporting</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="h6 text-uppercase subhead mt-5">Achievements</h3>
+            <div class="accordion accordion-flush achievements" id="achievements">
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ach1" aria-expanded="false" aria-controls="ach1">
+                    Took NewsLens from idea to a live product
+                  </button>
+                </h4>
+                <div id="ach1" class="accordion-collapse collapse" data-bs-parent="#achievements">
+                  <div class="accordion-body">
+                    Designed, built and deployed a full-stack AI application on my own. Adding a database cache
+                    made repeat analyses about nine times faster and reduced API spend.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ach2" aria-expanded="false" aria-controls="ach2">
+                    5th place, Applegreen business challenge
+                  </button>
+                </h4>
+                <div id="ach2" class="accordion-collapse collapse" data-bs-parent="#achievements">
+                  <div class="accordion-body">
+                    Presented our team's monitoring proposal to Applegreen during my placement, finishing 5th of
+                    roughly 12 to 15 teams.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ach3" aria-expanded="false" aria-controls="ach3">
+                    Hackathon with AWS and Tallaght Hospital
+                  </button>
+                </h4>
+                <div id="ach3" class="accordion-collapse collapse" data-bs-parent="#achievements">
+                  <div class="accordion-body">
+                    Helped build a working sample-status dashboard for the emergency department in about 24 hours,
+                    and proposed the AWS stack the team used.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ach4" aria-expanded="false" aria-controls="ach4">
+                    Elected class representative
+                  </button>
+                </h4>
+                <div id="ach4" class="accordion-collapse collapse" data-bs-parent="#achievements">
+                  <div class="accordion-body">
+                    Chosen by my classmates to represent them on the TU Dublin student council.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GitHub (live data) ================= -->
+    <section class="section section-alt" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <h2 class="section-title" id="github-title">On GitHub</h2>
+            <p class="text-meta small">Public repositories, loaded live from the GitHub API.</p>
+          </div>
+          <div class="col-lg-9">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <p class="text-meta small mb-0" id="repoStatus" aria-live="polite">Loading repositories&hellip;</p>
+              <div class="d-flex align-items-center gap-2">
+                <label for="repoSort" class="small text-meta mb-0">Sort by</label>
+                <select class="form-select form-select-sm" id="repoSort">
+                  <option value="updated">Recently updated</option>
+                  <option value="stars">Stars</option>
+                  <option value="name">Name</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-3" id="repoGrid"></div>
+            <a class="link-arrow mt-3 d-inline-block" id="githubProfileLink" href="https://github.com/duncan-bakare" target="_blank" rel="noopener">
+              View full GitHub profile <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title" id="contact-title">Contact</h2></div>
+          <div class="col-lg-9">
+            <div class="row g-4 g-lg-5">
+              <div class="col-md-5 reveal">
+                <p>
+                  I'm applying for graduate roles in software and cloud engineering starting summer 2027.
+                  Email is the best way to reach me.
+                </p>
+                <ul class="contact-list">
+                  <li>
+                    <span class="contact-label">Email</span>
+                    <span class="d-flex align-items-center gap-2 flex-wrap">
+                      <a class="js-email-link" href="#"></a>
+                      <button class="btn btn-link btn-sm p-0 js-copy-email" type="button">Copy</button>
+                    </span>
+                  </li>
+                  <li><span class="contact-label">Phone</span><a class="js-phone-link" href="#"></a></li>
+                  <li><span class="contact-label">Location</span><span>Dublin, Ireland</span></li>
+                  <li><span class="contact-label">GitHub</span><a href="https://github.com/duncan-bakare" target="_blank" rel="noopener">github.com/duncan-bakare</a></li>
+                  <li><span class="contact-label">LinkedIn</span><a class="js-linkedin-link" href="#" target="_blank" rel="noopener">LinkedIn profile</a></li>
+                </ul>
+              </div>
+
+              <div class="col-md-7 reveal">
+                <form id="contactForm" class="contact-form" novalidate>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label for="cfName" class="form-label">Your name</label>
+                      <input type="text" class="form-control" id="cfName" name="name" required autocomplete="name">
+                      <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="cfEmail" class="form-label">Your email</label>
+                      <input type="email" class="form-control" id="cfEmail" name="email" required autocomplete="email">
+                      <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="cfReason" class="form-label">What's it about?</label>
+                      <select class="form-select" id="cfReason" name="reason" required>
+                        <option value="" selected disabled>Choose one</option>
+                        <option>Graduate role or interview</option>
+                        <option>Internship or work experience</option>
+                        <option>A project I've built</option>
+                        <option>Something else</option>
+                      </select>
+                      <div class="invalid-feedback">Please choose a topic.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="cfMessage" class="form-label">Message</label>
+                      <textarea class="form-control" id="cfMessage" name="message" rows="5" required minlength="20" maxlength="1000"></textarea>
+                      <div class="d-flex justify-content-between">
+                        <div class="invalid-feedback">Please write at least 20 characters.</div>
+                        <small class="text-meta ms-auto" id="cfCounter">0 / 1000</small>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <button class="btn btn-accent" type="submit">Open in my email app</button>
+                      <p class="small text-meta mt-2 mb-0">This opens your own email app with the message filled in. Nothing is stored on this site.</p>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Interests ================= -->
+    <section class="section section-alt" id="interests" aria-labelledby="interests-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title" id="interests-title">Interests</h2></div>
+          <div class="col-lg-9 reveal">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <h3 class="h6 text-uppercase subhead">Baseball &amp; American football</h3>
+                <p class="mb-0">I follow MLB and the NFL closely. Baseball's Statcast data is also where two of my college projects came from.</p>
+              </div>
+              <div class="col-md-4">
+                <h3 class="h6 text-uppercase subhead">Gym</h3>
+                <p class="mb-0">Training is a fixed part of my week. It's where I switch off from screens and keep a routine during busy semesters.</p>
+              </div>
+              <div class="col-md-4">
+                <h3 class="h6 text-uppercase subhead">Clothing design</h3>
+                <p class="mb-0">I'm developing a small streetwear label on the side, working on designs and talking to suppliers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>&copy; <span id="year">2026</span> Duncan Bakare</span>
+      <a href="#top" class="footer-link">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- ================= Contact modal ================= -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title h5" id="contactModalLabel">Duncan Bakare</h2>
+            <p class="text-meta small mb-0">Final-year Computer Science (Cloud Computing), TU Dublin</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="contact-list mb-0">
+            <li>
+              <span class="contact-label">Email</span>
+              <span class="d-flex align-items-center gap-2 flex-wrap">
+                <a class="js-email-link" href="#"></a>
+                <button class="btn btn-link btn-sm p-0 js-copy-email" type="button">Copy</button>
+              </span>
+            </li>
+            <li><span class="contact-label">Phone</span><a class="js-phone-link" href="#"></a></li>
+            <li><span class="contact-label">GitHub</span><a href="https://github.com/duncan-bakare" target="_blank" rel="noopener">github.com/duncan-bakare</a></li>
+            <li><span class="contact-label">LinkedIn</span><a class="js-linkedin-link" href="#" target="_blank" rel="noopener">LinkedIn profile</a></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-ink" type="button" id="modalToContact" data-bs-dismiss="modal">Send a message</button>
+          <a class="btn btn-accent js-email-link-btn" href="#">Email me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Project detail modal (filled by JavaScript) ================= -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow mb-1" id="projectModalContext"></p>
+            <h2 class="modal-title h4" id="projectModalTitle"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="projectModalBody"></div>
+        <div class="modal-footer" id="projectModalFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Toast ================= -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="siteToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="siteToastBody">Done.</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
