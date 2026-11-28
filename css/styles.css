@@ -784,3 +784,10 @@ main { counter-reset: section; }
   .status-pill-hero .dot { animation: none; }
   .btn-arrow .bi, .read-more .bi, .card-thumb img, .site-nav .nav-link::after { transition: none; }
 }
+
+/* Skills: concepts I've been exposed to, kept apart from core skills */
+.exposure { font-size: 0.9375rem; color: var(--meta); }
+.exposure span {
+  font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin-right: 0.5rem;
+}
