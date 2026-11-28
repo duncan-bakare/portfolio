@@ -173,7 +173,7 @@
             '<span class="card-title">' + esc(p.title) + "</span>" +
             '<span class="card-summary">' + esc(p.summary) + "</span>" +
             stackTags(p, 4) +
-            '<span class="read-more">Read more</span>' +
+            '<span class="read-more">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>' +
           "</span>" +
         "</button>" +
       "</div>"
@@ -190,7 +190,7 @@
             '<span class="card-title">' + esc(p.title) + "</span>" +
             '<span class="card-summary">' + esc(p.summary) + "</span>" +
             stackTags(p, 5) +
-            '<span class="read-more">Read more</span>' +
+            '<span class="read-more">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>' +
           "</span>" +
         "</button>" +
       "</div>"
@@ -231,7 +231,7 @@
             '<span class="card-title">' + esc(p.title) + "</span>" +
             '<span class="card-summary">' + esc(p.summary) + "</span>" +
             stackTags(p, 6) +
-            '<span class="read-more">Read the full write-up</span>' +
+            '<span class="read-more">Read the full write-up <i class="bi bi-arrow-right" aria-hidden="true"></i></span>' +
           "</span>" +
           visual +
         "</button>" +
@@ -564,6 +564,10 @@
       });
     }, { rootMargin: "0px 0px -10% 0px" });
     items.forEach(function (el) { observer.observe(el); });
+    // Stagger items that share a parent so they arrive one after another
+    document.querySelectorAll(".timeline").forEach(function (list) {
+      list.querySelectorAll(".reveal").forEach(function (el, i) { el.style.transitionDelay = (i * 90) + "ms"; });
+    });
   }
 
   function initNavbar() {

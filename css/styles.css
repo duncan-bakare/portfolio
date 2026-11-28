@@ -674,3 +674,113 @@ a { text-underline-offset: 3px; }
   .section, .hero { padding: 1.5rem 0; border: 0; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+
+/* =========================================================
+   Visual refresh
+   ========================================================= */
+
+/* Numbered section titles, generated with a CSS counter */
+main { counter-reset: section; }
+.section-title {
+  counter-increment: section;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.section-title::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+/* Hero */
+.hero-title { font-size: clamp(3rem, 7.5vw, 5.75rem); letter-spacing: -0.04em; }
+.status-pill-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  margin-bottom: 1.5rem;
+}
+.status-pill-hero .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #2f9e6e;
+  box-shadow: 0 0 0 0 rgba(47, 158, 110, 0.5);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(47, 158, 110, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(47, 158, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(47, 158, 110, 0); }
+}
+
+/* Photo with an offset dotted frame behind it */
+.hero-photo { position: relative; }
+.hero-photo img { position: relative; z-index: 1; }
+.photo-frame {
+  position: absolute;
+  inset: 22px -22px -22px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background-image: radial-gradient(var(--accent) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  opacity: 0.55;
+}
+@media (max-width: 991.98px) { .photo-frame { display: none; } }
+
+/* Buttons with an arrow that nudges on hover */
+.btn-arrow .bi, .read-more .bi { display: inline-block; transition: transform 0.2s ease; }
+.btn-arrow:hover .bi, .project-card:hover .read-more .bi { transform: translateX(4px); }
+.btn { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+.btn:active { transform: translateY(1px); }
+
+/* Nav links: underline grows in from the left */
+@media (min-width: 992px) {
+  .site-nav .nav-link { position: relative; }
+  .site-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.7rem; right: 0.7rem; bottom: 4px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .site-nav .nav-link:hover::after,
+  .site-nav .nav-link.active::after { transform: scaleX(1); }
+  .site-nav .nav-link.active { box-shadow: none; }
+}
+
+/* Project cards: accent edge and title colour on hover */
+.project-card { position: relative; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.project-card:hover { border-color: var(--accent); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6); }
+.project-card:hover .card-title { color: var(--accent); }
+.project-card .card-title { transition: color 0.2s ease; }
+.card-thumb img { transition: transform 0.4s ease; }
+.project-card:hover .card-thumb img { transform: scale(1.025); }
+
+/* Timeline dots fill in when their item scrolls into view */
+.timeline-item::before { transition: background-color 0.4s ease 0.2s; }
+.timeline-item.is-visible::before { background: var(--accent); }
+
+/* Repo cards match the project cards */
+.repo-card:hover { border-color: var(--accent); }
+
+/* Footer: a little more presence */
+.site-footer { border-top: 1px solid var(--rule); padding: 2.25rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-pill-hero .dot { animation: none; }
+  .btn-arrow .bi, .read-more .bi, .card-thumb img, .site-nav .nav-link::after { transition: none; }
+}
